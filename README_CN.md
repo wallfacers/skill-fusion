@@ -308,24 +308,3 @@ pytest
 # 运行测试并显示覆盖率
 pytest --cov=src --cov-report=term-missing
 ```
-
-## 📚 文档
-
-- [API 参考](docs/API.md) - 详细的 API 文档
-- [技能开发指南](docs/SKILLS.md) - 创建自定义技能
-- [工具开发指南](docs/TOOLS.md) - 创建自定义工具
-- [示例](examples/) - 使用示例
-
-## 🤝 贡献
-
-欢迎贡献！请随时提交 Pull Request。
-
-## 📄 许可证
-
-[在此添加许可证信息]
-
-## 🔗 链接
-
-- [GitHub 仓库](https://github.com/yourusername/skill-fusion)
-- [问题追踪](https://github.com/yourusername/skill-fusion/issues)
-- [更新日志](CHANGELOG.md)

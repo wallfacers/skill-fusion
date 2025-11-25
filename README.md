@@ -309,24 +309,3 @@ pytest
 # Run with coverage
 pytest --cov=src --cov-report=term-missing
 ```
-
-## 📚 Documentation
-
-- [API Reference](docs/API.md) - Detailed API documentation
-- [Skill Development Guide](docs/SKILLS.md) - Create custom skills
-- [Tool Development Guide](docs/TOOLS.md) - Create custom tools
-- [Examples](examples/) - Usage examples
-
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-## 📄 License
-
-[Add your license information here]
-
-## 🔗 Links
-
-- [GitHub Repository](https://github.com/yourusername/skill-fusion)
-- [Issue Tracker](https://github.com/yourusername/skill-fusion/issues)
-- [Changelog](CHANGELOG.md)
