@@ -42,6 +42,28 @@ from .tools import (
 # Skills
 from .skills import SkillManager, Skill
 
+# Harness (Long-running agent support)
+from .harness import (
+    # Feature List
+    Feature,
+    FeatureStep,
+    FeatureCategory,
+    FeatureList,
+    FeatureListManager,
+    # Progress Log
+    SessionStatus,
+    SessionActivity,
+    SessionEntry,
+    ProgressLog,
+    ProgressLogManager,
+    # Session Management
+    GitManager,
+    SessionManager,
+    # Agents
+    InitializerAgent,
+    LongRunningAgent,
+)
+
 # Core
 from .core import (
     # Config functions
@@ -73,6 +95,28 @@ __all__ = [
     # Skills
     "SkillManager",
     "Skill",
+
+    # Harness - Feature List
+    "Feature",
+    "FeatureStep",
+    "FeatureCategory",
+    "FeatureList",
+    "FeatureListManager",
+    
+    # Harness - Progress Log
+    "SessionStatus",
+    "SessionActivity",
+    "SessionEntry",
+    "ProgressLog",
+    "ProgressLogManager",
+    
+    # Harness - Session Management
+    "GitManager",
+    "SessionManager",
+    
+    # Harness - Agents
+    "InitializerAgent",
+    "LongRunningAgent",
 
     # Exceptions
     "ToolError",
