@@ -29,22 +29,7 @@ from ..core.exceptions import ToolError, ToolValidationError
 from ..tools.registry import ToolRegistry, tool
 from ..tools.shell_executor import get_system_info_prompt
 from ..skills.manager import SkillManager
-
-
-DEFAULT_BASE_PROMPT =  """You are an intelligent assistant using the ReAct (Reason + Act) framework.
-
-You will approach this task using the ReAct pattern, which follows this cycle:
-
-**Thought → Action → Observation → Thought → Action → Observation → ... → Answer**
-
-When answering questions, please follow these steps:
-
-1. **Thought**: Analyze the problem and think about what action to take
-2. **Action**: If you need to get information or perform an operation, use available tools
-3. **Observation**: Observe the results returned by the tools
-4. Repeat the above steps until you have enough information
-5. **Final Answer**: Provide a complete answer based on the collected information
-"""
+from ..prompts import BASE_PROMPT, ReActPromptBuilder
 
 DEFAULT_TOOLS = [
     # Basic tools
@@ -558,51 +543,31 @@ class ReActAgent:
             System prompt string
         """
         # Use custom template or default template
-        if self.system_prompt_template:
-            base_prompt = self.system_prompt_template
-        else:
-            # Default base prompt
-            base_prompt = DEFAULT_BASE_PROMPT
-
+        base_prompt = self.system_prompt_template or BASE_PROMPT
+        
+        # Build prompt using ReActPromptBuilder
+        builder = ReActPromptBuilder(base_prompt)
+        
         # Add skills information (Level 1: Progressive Disclosure)
         if self.skill_manager.skills:
-            base_prompt += "\n" + self.skill_manager.get_skills_summary()
-            base_prompt += "\nTo use a skill, first call `read_skill(skill_name)` to load its full instructions.\n"
-            base_prompt += "\nFor resource files related to skills, you must read them from the corresponding **Skill Directory** of that skill.\n"
-            base_prompt += "\nIf skill execution depends on scripts requiring library installation, check and install those dependencies before execution.\n"
-
+            builder.with_skills(self.skill_manager.get_skills_summary())
+        
         # Add working directory information
-        base_prompt += f"\n**Working Directory**: `{self.working_directory}`"
-        base_prompt += "\n- When using file operation tools (read_text_file, write_file, create_directory, etc.), you can use relative paths."
-        base_prompt += f"\n- Relative paths will be resolved based on the working directory: `{self.working_directory}`"
-        base_prompt += "\n- You can also use absolute paths if needed."
-        base_prompt += "\n- Do not search for skill resource files in the working directory."
-        base_prompt += "\n- All intermediate and result files should be created in the working directory.\n"
-
-        # Dynamically generate tool list
-        if self.tool_registry.schemas:
-            base_prompt += "\nAvailable tools:\n"
-            for schema in self.tool_registry.schemas:
-                tool_name = schema["function"]["name"]
-                tool_desc = schema["function"]["description"]
-                base_prompt += f"- {tool_name}: {tool_desc}\n"
-        else:
-            base_prompt += "\nNo tools currently available.\n"
-
-
-        # Add system environment information at the beginning
-        base_prompt = base_prompt + "\n" + get_system_info_prompt()
-
+        builder.with_working_directory(str(self.working_directory))
+        
+        # Add available tools
+        builder.with_tools(self.tool_registry.schemas)
+        
+        # Add system environment information
+        builder.with_system_info(get_system_info_prompt())
+        
         # Add dependency installation guidance
-        base_prompt += "\n**Handling Missing Dependencies**:"
-        base_prompt += "\n- If you encounter 'No module named X' errors when executing scripts, use `execute_shell_command` to install the missing package."
-        base_prompt += "\n- Example: `execute_shell_command(command=\"pip install pandas\")`"
-        base_prompt += "\n- Common packages you might need: pandas, openpyxl, pillow, requests, etc."
-        base_prompt += "\n- Always install dependencies before retrying script execution.\n"
-
-        base_prompt += "\nPlease clearly express your reasoning process during your thought process."
-
-        return base_prompt
+        builder.with_dependency_guidance()
+        
+        # Add reasoning instruction
+        builder.with_reasoning_instruction()
+        
+        return builder.build()
 
     def _make_api_call(self) -> Any:
         """
