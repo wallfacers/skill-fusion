@@ -58,7 +58,7 @@ The app should be a single Python file that can be run from command line.
 # Model configuration (adjust based on your API)
 # For OpenAI: "gpt-4o-mini", "gpt-4o", etc.
 # For custom endpoints: use the model name your endpoint supports
-MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
+MODEL = os.getenv("OPENAI_MODEL", "qwen3-max")
 
 
 # =============================================================================

@@ -36,7 +36,7 @@ def example_initialize_project():
     print("=" * 60)
     
     # Create initializer agent
-    initializer = InitializerAgent(verbose=True)
+    initializer = InitializerAgent(verbose=True, model="qwen3-max")
     
     # Define project
     project_dir = Path("./example_project")
@@ -99,6 +99,7 @@ def example_work_session():
     # Create long-running agent
     agent = LongRunningAgent(
         project_dir=project_dir,
+        model="qwen3-max",
         verbose=True,
         # Optional: specify test commands
         sanity_check_commands=["python --version"],
@@ -234,7 +235,7 @@ def example_custom_features():
     ]
     
     # Initialize with custom features
-    initializer = InitializerAgent(verbose=True)
+    initializer = InitializerAgent(verbose=True, model="qwen3-max")
     
     result = initializer.initialize_project(
         project_dir=Path("./custom_project"),
@@ -265,10 +266,10 @@ def main():
         # example_work_session()
         
         # Example 3: View progress
-        # example_view_progress()
+        example_view_progress()
         
         # Example 4: Custom features
-        # example_custom_features()
+        example_custom_features()
         
         print("\n" + "-" * 60)
         print("Uncomment the example functions above to run them.")

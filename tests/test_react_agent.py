@@ -11,15 +11,14 @@ ReAct Agent 单元测试（完整版）
 7. 环境变量配置
 """
 
-import os
 import pytest
-from unittest.mock import Mock, patch, MagicMock
+from unittest.mock import patch, MagicMock
 from pydantic import BaseModel, Field, ValidationError
 
-from src.react_agent import ReActAgent
-from src.tool_registry import ToolRegistry, tool, create_input_model
-from src.exceptions import ToolError, ToolValidationError
-from src.config import build_openai_client_kwargs, get_env_value, get_env_float
+from src.agent.react_agent import ReActAgent
+from src.tools.registry import ToolRegistry, tool, create_input_model
+from src.core.exceptions import ToolError, ToolValidationError
+from src.core.config import build_openai_client_kwargs, get_env_value, get_env_float
 
 
 # ==================== 测试用 Pydantic 模型 ====================
